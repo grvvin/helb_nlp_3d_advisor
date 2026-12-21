@@ -1,0 +1,12 @@
+{
+  "counties": ["nyeri", "kiambu", "nairobi", "kisumu", "nakuru", "uasin gishu", "mombasa", "meru", "machakos", "kakamega", "kilifi", "bungoma", "embu", "muranga", "kirinyaga"],
+  "universities": ["karatina", "uon", "jkuat", "ku", "moi", "egerton", "maseno", "mmust", "dekut", "tuk"],
+  "orphan_indicators": {
+    "total": ["total orphan", "both parents deceased", "lost both parents", "no surviving parent", "double orphan"],
+    "partial": ["partial orphan", "single parent", "deceased father", "deceased mother", "lost my dad", "lost my mum", "widowed mother", "widowed father"]
+  },
+  "disability_indicators": ["ncpwd", "disability", "disabled", "wheelchair", "visual impairment", "hearing impairment", "albinism", "chronic illness"],
+  "income_shock_indicators": ["retrenched", "laid off", "lost job", "jobless", "unemployed", "business closed", "peasant farmer", "casual laborer", "jua kali", "hawker", "zero income"],
+  "stop_words": ["the", "is", "at", "which", "on", "and", "a", "an", "in", "to", "for", "of", "with", "my", "am", "was", "i", "that", "this", "it", "from", "as", "by"],
+  "protected_negations": ["no", "not", "none", "zero", "neither", "never", "without", "under", "below", "less"]
+}

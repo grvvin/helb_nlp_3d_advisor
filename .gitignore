@@ -1,0 +1,11 @@
+# OS generated files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Editor settings
+.vscode/
+
+# Optional local drafts / temporary files
+*.log
+*.tmp

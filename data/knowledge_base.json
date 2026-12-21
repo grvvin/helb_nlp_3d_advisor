@@ -1,0 +1,46 @@
+{
+  "fuzzy_sets": {
+    "monthlyIncome": {
+      "VeryLowIncome": { "a": 0, "b": 0, "c": 5995, "d": 15000 },
+      "LowIncome": { "a": 6000, "b": 10000, "c": 23670, "d": 35000 },
+      "ModerateIncome": { "a": 23671, "b": 35000, "c": 70000, "d": 95000 },
+      "HighIncome": { "a": 70001, "b": 95000, "c": 1000000, "d": 1000000 }
+    },
+    "siblingCount": {
+      "HighDependentLoad": { "start": 0, "peak": 3 }
+    }
+  },
+  "rules": [
+    { "id": "R1", "consequent": "RecommendBand1", "operator": "AND", "antecedents": ["EligibleForBand1Review", "HasValidAppealIntent", "NOT_ContradictoryClaim"], "cf": 0.96, "action": { "band": 1, "upkeep": 60000 } },
+    { "id": "R2", "consequent": "RecommendBand2", "operator": "AND", "antecedents": ["EligibleForBand2Review", "HasValidAppealIntent", "NOT_ContradictoryClaim"], "cf": 0.91, "action": { "band": 2, "upkeep": 55000 } },
+    { "id": "R3", "consequent": "RecommendBand3", "operator": "AND", "antecedents": ["EligibleForBand3Review", "HasValidAppealIntent", "NOT_ContradictoryClaim"], "cf": 0.86, "action": { "band": 3, "upkeep": 50000 } },
+    { "id": "R4", "consequent": "ProvidePolicyGuidanceOnly", "operator": "AND", "antecedents": ["IsGeneralQuery"], "cf": 0.94, "action": { "band": null } },
+    { "id": "R5", "consequent": "ContradictoryClaim", "operator": "AND", "antecedents": ["ClaimsExtremePoverty", "EntityHighIncomeDetected"], "cf": 0.95 },
+    { "id": "R6", "consequent": "ApproveBandUpgrade", "operator": "AND", "antecedents": ["HasCurrentBandAboveRecommended"], "cf": 0.93 },
+
+    { "id": "R7", "consequent": "EligibleForBand1Review", "operator": "AND", "antecedents": ["IsTotalOrphan", "Fuzzy_VeryLowIncome"], "cf": 0.97 },
+    { "id": "R8", "consequent": "EligibleForBand1Review", "operator": "AND", "antecedents": ["HasRegisteredDisability", "Fuzzy_LowOrVeryLowIncome"], "cf": 0.94 },
+    { "id": "R9", "consequent": "EligibleForBand1Review", "operator": "AND", "antecedents": ["IsPartialOrphan", "Fuzzy_VeryLowIncome", "Fuzzy_HighDependentLoad"], "cf": 0.90 },
+    { "id": "R10", "consequent": "EligibleForBand2Review", "operator": "AND", "antecedents": ["RecentParentalIncomeShock", "Fuzzy_LowIncome"], "cf": 0.88 },
+    { "id": "R11", "consequent": "EligibleForBand2Review", "operator": "AND", "antecedents": ["IsPartialOrphan", "Fuzzy_LowIncome"], "cf": 0.87 },
+    { "id": "R12", "consequent": "EligibleForBand2Review", "operator": "AND", "antecedents": ["Fuzzy_HighDependentLoad", "Fuzzy_LowIncome"], "cf": 0.85 },
+    { "id": "R13", "consequent": "EligibleForBand3Review", "operator": "AND", "antecedents": ["Fuzzy_HighDependentLoad", "Fuzzy_ModerateIncome"], "cf": 0.83 },
+    { "id": "R14", "consequent": "HasValidAppealIntent", "operator": "OR", "antecedents": ["ML_APPEAL_ORPHAN_VULNERABLE", "ML_APPEAL_INCOME_SHOCK", "ML_APPEAL_DISABILITY_MEDICAL", "ML_APPEAL_SIBLING_BURDEN"], "cf": 0.92 },
+    { "id": "R15", "consequent": "IsGeneralQuery", "operator": "AND", "antecedents": ["ML_INQUIRY_UPKEEP_DISBURSEMENT"], "cf": 0.90 },
+
+    { "id": "R16", "consequent": "Doc_DeathCertificatesBoth", "operator": "AND", "antecedents": ["IsTotalOrphan"], "cf": 1.0 },
+    { "id": "R17", "consequent": "Doc_ChiefConfirmationLetter", "operator": "OR", "antecedents": ["IsTotalOrphan", "IsPartialOrphan", "RecentParentalIncomeShock"], "cf": 0.96 },
+    { "id": "R18", "consequent": "Doc_SingleParentDeathCertAndID", "operator": "AND", "antecedents": ["IsPartialOrphan"], "cf": 1.0 },
+    { "id": "R19", "consequent": "Doc_NCPWDCardAndMedicalReport", "operator": "AND", "antecedents": ["HasRegisteredDisability"], "cf": 1.0 },
+    { "id": "R20", "consequent": "Doc_RetrenchmentOrSwornAffidavit", "operator": "AND", "antecedents": ["RecentParentalIncomeShock"], "cf": 0.95 },
+    { "id": "R21", "consequent": "Doc_SiblingAdmissionFeeStatements", "operator": "AND", "antecedents": ["Fuzzy_HighDependentLoad"], "cf": 0.94 },
+    { "id": "R22", "consequent": "Doc_SignedHEFAppealForm", "operator": "AND", "antecedents": ["HasValidAppealIntent"], "cf": 1.0 },
+
+    { "id": "R23", "consequent": "IsTotalOrphan", "operator": "AND", "antecedents": ["Fact_OrphanTotal", "NOT_NegatedOrphan"], "cf": 0.98 },
+    { "id": "R24", "consequent": "IsPartialOrphan", "operator": "AND", "antecedents": ["Fact_OrphanPartial", "NOT_NegatedOrphan"], "cf": 0.95 },
+    { "id": "R25", "consequent": "HasRegisteredDisability", "operator": "AND", "antecedents": ["Fact_DisabilityDetected", "NOT_NegatedDisability"], "cf": 0.96 },
+    { "id": "R26", "consequent": "RecentParentalIncomeShock", "operator": "AND", "antecedents": ["Fact_IncomeShockDetected"], "cf": 0.91 },
+    { "id": "R27", "consequent": "ClaimsExtremePoverty", "operator": "OR", "antecedents": ["IsTotalOrphan", "RecentParentalIncomeShock"], "cf": 0.90 },
+    { "id": "R28", "consequent": "Fuzzy_LowOrVeryLowIncome", "operator": "OR", "antecedents": ["Fuzzy_VeryLowIncome", "Fuzzy_LowIncome"], "cf": 0.95 }
+  ]
+}

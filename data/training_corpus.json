@@ -1,0 +1,26 @@
+[
+  { "id": "T01", "label": "APPEAL_ORPHAN_VULNERABLE", "text": "I am a total orphan from Nyeri County studying at Karatina University. Both parents passed away and my grandmother has zero income yet I was placed in Band 4." },
+  { "id": "T02", "label": "APPEAL_ORPHAN_VULNERABLE", "text": "I lost both parents last year and live with an unemployed guardian. Please review my Band 3 allocation to Band 1." },
+  { "id": "T03", "label": "APPEAL_ORPHAN_VULNERABLE", "text": "As a partial orphan raised by a widowed mother with no stable job, my current upkeep cannot cover accommodation." },
+  { "id": "T04", "label": "APPEAL_ORPHAN_VULNERABLE", "text": "Both parents deceased and I have attached their death certificates and chief letter requesting higher scholarship band." },
+
+  { "id": "T05", "label": "APPEAL_INCOME_SHOCK", "text": "My father was retrenched from his job and works as a casual laborer earning Ksh 4500 per month. Please review my Band 4 placement." },
+  { "id": "T06", "label": "APPEAL_INCOME_SHOCK", "text": "Our family shop closed down and my parents are peasant farmers earning Ksh 6000 monthly. We request means testing review." },
+  { "id": "T07", "label": "APPEAL_INCOME_SHOCK", "text": "My guardian was laid off and is currently jobless with no income to pay the household fee contribution." },
+  { "id": "T08", "label": "APPEAL_INCOME_SHOCK", "text": "My mother is a jua kali hawker making Ksh 5000 a month and cannot afford Band 3 fees." },
+
+  { "id": "T09", "label": "APPEAL_DISABILITY_MEDICAL", "text": "I am registered with NCPWD due to visual impairment and need assistive devices. My Band 3 upkeep is too small." },
+  { "id": "T10", "label": "APPEAL_DISABILITY_MEDICAL", "text": "I am a student with physical disability using a wheelchair and require extra upkeep support under Band 1." },
+  { "id": "T11", "label": "APPEAL_DISABILITY_MEDICAL", "text": "I suffer from a chronic illness requiring monthly hospital visits and medication. Please review my loan allocation." },
+  { "id": "T12", "label": "APPEAL_DISABILITY_MEDICAL", "text": "Attached is my NCPWD card and medical report showing hearing impairment. Requesting upward band review." },
+
+  { "id": "T13", "label": "APPEAL_SIBLING_BURDEN", "text": "My parents earn Ksh 25000 but are paying fees for 3 siblings in secondary school and 2 siblings in university." },
+  { "id": "T14", "label": "APPEAL_SIBLING_BURDEN", "text": "We have 4 siblings currently enrolled in college and high school simultaneously, straining our household income." },
+  { "id": "T15", "label": "APPEAL_SIBLING_BURDEN", "text": "With 3 brothers in university and 1 sister in secondary school, my family cannot manage Band 4 household share." },
+  { "id": "T16", "label": "APPEAL_SIBLING_BURDEN", "text": "Please consider that my single parent supports 3 siblings in school on a small salary of Ksh 18000." },
+
+  { "id": "T17", "label": "INQUIRY_UPKEEP_DISBURSEMENT", "text": "When will second semester HELB upkeep money be sent to my M-Pesa or bank account?" },
+  { "id": "T18", "label": "INQUIRY_UPKEEP_DISBURSEMENT", "text": "What is the deadline for submitting a scholarship band appeal on the HEF portal?" },
+  { "id": "T19", "label": "INQUIRY_UPKEEP_DISBURSEMENT", "text": "How much upkeep allocation does a Band 2 student receive per academic year?" },
+  { "id": "T20", "label": "INQUIRY_UPKEEP_DISBURSEMENT", "text": "My portal still says processing. How long does HELB loan disbursement take after verification?" }
+]
